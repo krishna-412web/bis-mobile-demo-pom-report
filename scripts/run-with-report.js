@@ -4,7 +4,7 @@ const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 function run (script) {
     return new Promise((resolve, reject) => {
-        const command = spawn(npmCommand, ['run', script], { stdio: 'inherit' });
+        const command = spawn(npmCommand, ['run', script], { stdio: 'inherit', shell: process.platform === 'win32' });
         command.on('error', reject);
         command.on('close', code => resolve(code ?? 1));
     });

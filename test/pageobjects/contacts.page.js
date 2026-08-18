@@ -2,23 +2,23 @@ import Page from './page.js';
 
 class ContactsPage extends Page {
     get searchButton () {
-        return $('com.android.contacts:id/menu_search');
+        return $('id=com.android.contacts:id/menu_search');
     }
 
     get searchField () {
-        return $('com.android.contacts:id/search_view');
+        return $('id=com.android.contacts:id/search_view');
     }
 
     get editButton () {
-        return $('com.android.contacts:id/menu_edit');
+        return $('id=com.android.contacts:id/menu_edit');
     }
 
     get createContactButton () {
-        return $('com.android.contacts:id/add_account_button');
+        return $('id=com.android.contacts:id/add_account_button');
     }
 
     get nameField () {
-        return $('com.android.contacts:id/first_name');
+        return $('id=com.android.contacts:id/first_name');
     }
 
     get discardButton () {
@@ -26,7 +26,7 @@ class ContactsPage extends Page {
     }
 
     contactNamed (name) {
-        return $(`android=new UiSelector().text("${name}")`);
+        return $(`android=new UiSelector().text("${name}").className("android.widget.TextView")`);
     }
 
     async openContactEditor (searchTerm) {
@@ -60,7 +60,6 @@ class ContactsPage extends Page {
     async enterName (value) {
         await this.nameField.clearValue();
         await this.nameField.setValue(value);
-        return await this.nameField.getValue();
     }
 
     async discardChanges () {

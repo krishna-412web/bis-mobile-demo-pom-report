@@ -10,8 +10,8 @@ describe('Google Contacts with Page Object Model', () => {
         await contactsPage.openContactEditor(contactsData.searchTerm);
 
         for (const value of contactsData.nameValues) {
-            const actualValue = await contactsPage.enterName(value);
-            expect(actualValue).toBe(value);
+            await contactsPage.enterName(value);
+            await expect(contactsPage.nameField).toHaveValue(value);
         }
     });
 });
